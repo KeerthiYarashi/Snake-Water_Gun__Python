@@ -1,51 +1,50 @@
 import random
-'''
-1 for snake
--1 for water
-0 for gun
-'''
 
-computer = random.choice([-1,0,1]) # random.choice method is used to generate the random number in python from our choice..
-youstr = input("Enter your choice: ")
-youDict = {"s":1,"w":-1,"g":0}
-you = youDict[youstr]
-reverseDict = {1:"Snake",-1:"Water",0:"Gun"} # ye 1 ko Snake , -1 ko Water and 0 ko Gun bnata hai.
+# Snake Water Gun or Rock Paper Scissors
+def gameWin(comp, you):
+    # If two values are equal, declare a tie!
+    if comp == you:
+        return None
 
-you = youDict[youstr]
-# By now we have 2 numbers (variables), you and computer 
+    # Check for all possibilities when computer chose s
+    elif comp == 's':
+        if you=='w':
+            return False
+        elif you=='g':
+            return True
+    
+    # Check for all possibilities when computer chose w
+    elif comp == 'w':
+        if you=='g':
+            return False
+        elif you=='s':
+            return True
+    
+    # Check for all possibilities when computer chose g
+    elif comp == 'g':
+        if you=='s':
+            return False
+        elif you=='w':
+            return True
 
-print(f"You chose {reverseDict[you]}\n Computer choose {reverseDict[computer]}")
+print("Comp Turn: Snake(s) Water(w) or Gun(g)?")
+randNo = random.randint(1, 3) 
+if randNo == 1:
+    comp = 's'
+elif randNo == 2:
+    comp = 'w'
+elif randNo == 3:
+    comp = 'g'
 
-if(computer == you):
-    print("It's a draw")
+you = input("Your Turn: Snake(s) Water(w) or Gun(g)?")
+a = gameWin(comp, you)
 
-# else:    
-#      if(computer == -1 and you == 1):
-#        print("You Win!")
+print(f"Computer chose {comp}")
+print(f"You chose {you}")
 
-#      elif(computer == -1 and you == 0):
-#        print("You Lose!")    
-
-#      elif(computer == 1 and you == -1):
-#        print("You Lose!")
-
-#      elif(computer == 1 and you == 0):
-#        print("You Win!")     
-
-#      elif(computer == 0 and you == -1):
-#        print("You Win!")
-
-#      elif(computer == 0 and you == 1):
-#       print("You Lose!")      
-
-#      else:
-#       print("Something went wrong!")    
-
-# Shortcut Method:
-
-else: # logic comes from the above pattern
-    if((computer-you)==-1 or (computer-you)==2):
-        print("You Lose!")
-    else:
-        print("You Win!")    
-
+if a == None:
+    print("The game is a tie!")
+elif a:
+    print("You Win!")
+else:
+    print("You Lose!")
